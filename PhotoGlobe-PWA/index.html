@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PhotoGlobe</title>
+
+  <!-- PWA / iOS home screen -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PhotoGlobe">
+  <meta name="theme-color" content="#0d0e16">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon.svg">
+
+  <!-- Leaflet (CDN — cached by service worker) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ── Top bar ─────────────────────────────────────────────────────── -->
+  <header id="topbar">
+    <div id="logo">PhotoGlobe</div>
+
+    <div id="search-container">
+      <input id="search-input" type="text" placeholder="Search any location…"
+             autocomplete="off" autocorrect="off" spellcheck="false">
+      <button id="search-btn">Search</button>
+      <div id="search-results"></div>
+    </div>
+
+    <div id="layer-toggle">
+      <button class="layer-btn active" data-layer="street">Street</button>
+      <button class="layer-btn"        data-layer="satellite">Satellite</button>
+      <button class="layer-btn"        data-layer="hybrid">Hybrid</button>
+    </div>
+  </header>
+
+  <!-- ── Map ─────────────────────────────────────────────────────────── -->
+  <div id="map"></div>
+
+  <!-- ── Pin panel ───────────────────────────────────────────────────── -->
+  <aside id="pin-panel">
+    <div id="panel-header">
+      <button id="close-panel-btn" title="Close">&#x2715;</button>
+      <input id="pin-name-input" type="text" placeholder="Pin name…"
+             autocorrect="off" spellcheck="false">
+      <div id="panel-coords"></div>
+    </div>
+
+    <div id="panel-actions">
+      <button id="add-photos-btn">+ Add Photos</button>
+      <button id="delete-pin-btn">Delete Pin</button>
+    </div>
+
+    <div id="photo-section">
+      <div id="photo-count"></div>
+      <div id="photo-grid"></div>
+    </div>
+  </aside>
+
+  <!-- ── Lightbox ─────────────────────────────────────────────────────── -->
+  <div id="lightbox" aria-hidden="true">
+    <div id="lightbox-backdrop"></div>
+    <div id="lightbox-content">
+      <button id="lb-close" title="Close">&#x2715;</button>
+      <img id="lightbox-img" src="" alt="Full size photo">
+      <div id="lightbox-nav">
+        <button id="lb-prev">&#x2039;</button>
+        <span id="lb-counter"></span>
+        <button id="lb-next">&#x203A;</button>
+      </div>
+      <div id="lightbox-footer">
+        <span id="lb-filename"></span>
+        <button id="lb-delete">Delete Photo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Context menu ──────────────────────────────────────────────────── -->
+  <div id="context-menu">
+    <div id="ctx-drop-pin">&#128205;&ensp;Drop a Pin Here</div>
+  </div>
+
+  <!-- ── Pin-name dialog ───────────────────────────────────────────────── -->
+  <div id="pin-dialog" aria-hidden="true">
+    <div id="pin-dialog-overlay"></div>
+    <div id="pin-dialog-box" role="dialog" aria-modal="true">
+      <h3>Drop a Pin</h3>
+      <input id="pin-dialog-input" type="text" placeholder="Give this place a name…"
+             autocorrect="off" spellcheck="false">
+      <div id="pin-dialog-coords"></div>
+      <div id="pin-dialog-actions">
+        <button id="pin-dialog-cancel">Cancel</button>
+        <button id="pin-dialog-confirm">Drop Pin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden file input — triggers iOS native photo picker -->
+  <input id="photo-picker" type="file" accept="image/*" multiple
+         style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;">
+
+</div><!-- #app -->
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background -->
+  <rect width="512" height="512" rx="110" fill="#0d0e16"/>
+  <!-- Globe outline -->
+  <circle cx="256" cy="256" r="158" fill="none" stroke="#4fc3f7" stroke-width="18"/>
+  <!-- Vertical ellipse (longitude lines) -->
+  <ellipse cx="256" cy="256" rx="78" ry="158" fill="none" stroke="#4fc3f7" stroke-width="13"/>
+  <!-- Horizontal lines (latitude) -->
+  <line x1="98" y1="256" x2="414" y2="256" stroke="#4fc3f7" stroke-width="13"/>
+  <line x1="122" y1="172" x2="390" y2="172" stroke="#4fc3f7" stroke-width="9" opacity=".7"/>
+  <line x1="122" y1="340" x2="390" y2="340" stroke="#4fc3f7" stroke-width="9" opacity=".7"/>
+  <!-- Pin drop -->
+  <circle cx="256" cy="176" r="28" fill="#e91e63"/>
+  <path d="M256 202 Q256 235 256 248" stroke="#e91e63" stroke-width="14"
+        stroke-linecap="round" fill="none"/>
+</svg>

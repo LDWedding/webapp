@@ -1,0 +1,8 @@
+{
+  "name": "photoglobe-pwa",
+  "version": "1.0.0",
+  "description": "PhotoGlobe — world map with pinned photo albums (PWA)",
+  "scripts": {
+    "start": "npx serve . -p 3000"
+  }
+}
